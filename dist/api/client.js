@@ -43,7 +43,7 @@ export function createBrevoClient(config, deps = {}) {
             if (isAbort(error)) {
                 throw new AxiError(`Brevo API request timed out after ${timeoutMs}ms (${method} ${path})`, "TIMEOUT", ["Retry, or narrow the request with filters"]);
             }
-            throw new AxiError(`Network error reaching Brevo at ${config.apiUrl}: ${redact(String(error), config.apiKey)}`, "NETWORK_ERROR", ["Check your connection and BREVO_API_URL"]);
+            throw new AxiError(`Network error reaching Brevo at ${config.apiUrl}: ${redact(String(error), config.apiKey)}`, "NETWORK_ERROR", ["Check your network connection and retry"]);
         }
         clearTimeout(timer);
         const bodyText = await response.text().catch(() => "");

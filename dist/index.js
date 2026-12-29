@@ -54,7 +54,7 @@ commands:
 global flags: --help, -v/--version, update (self-update)
 
 auth: BREVO_API_KEY env var (v3 key from Brevo > SMTP & API > API Keys).
-BREVO_API_URL overrides the default base https://api.brevo.com/v3 (HTTPS only).
+requests go to the fixed endpoint https://api.brevo.com/v3.
 
 all writes require --confirm; \`email send --sandbox\` validates without sending.
 

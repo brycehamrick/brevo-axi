@@ -26,7 +26,7 @@ help[4]:
 npm install -g brevo-axi
 ```
 
-Or run on demand: `npx -y brevo-axi@latest <command>`.
+Install locally rather than running via `npx` directly.
 
 ## Authentication
 
@@ -37,10 +37,9 @@ Generate a v3 API key at **Brevo > SMTP & API > API Keys**
 export BREVO_API_KEY="xkeysib-..."
 ```
 
-`BREVO_API_URL` optionally overrides the default base
-`https://api.brevo.com/v3` (HTTPS only). The key is only ever read from the
-environment — never from flags, files, or prompts — and is redacted from all
-error output.
+All requests go to the fixed base URL `https://api.brevo.com/v3`. The key is
+only ever read from the environment — never from flags, files, or prompts — and
+is redacted from all error output.
 
 ## Commands
 

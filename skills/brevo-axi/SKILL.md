@@ -38,13 +38,14 @@ counts and stats summaries, truncation with `--full`, structured errors, and
 
 ## Auth
 
-`BREVO_API_KEY` env var (v3 key from Brevo > SMTP & API > API Keys). Optional
-`BREVO_API_URL` overrides `https://api.brevo.com/v3` (HTTPS only).
+`BREVO_API_KEY` env var (v3 key from Brevo > SMTP & API > API Keys). All
+requests go to the fixed official endpoint `https://api.brevo.com/v3`.
 
 ## Invocation
 
-Installed globally: `brevo-axi <command>`. Otherwise run on demand:
-`npx -y brevo-axi@latest <command>`. Both are identical.
+Install locally first (`npm install -g brevo-axi`, or clone and build from
+source), then invoke `brevo-axi <command>`. Do not run this CLI via unpinned
+`npx` directly with credentials in the environment.
 
 ## Conventions
 

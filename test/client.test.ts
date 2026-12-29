@@ -5,7 +5,7 @@ import {
   isAbort,
   type RecordedRequest,
 } from "../src/api/client.js";
-import { resolveConfig, validateApiUrl, redact } from "../src/lib/env.js";
+import { resolveConfig, redact } from "../src/lib/env.js";
 import type { BrevoConfig } from "../src/lib/env.js";
 
 const CONFIG: BrevoConfig = {
@@ -148,15 +148,8 @@ describe("client", () => {
 });
 
 describe("env", () => {
-  it("rejects non-https API URLs", () => {
-    expect(() => validateApiUrl("http://api.brevo.com/v3")).toThrow(AxiError);
-    expect(() => validateApiUrl("https://user:pass@api.brevo.com/v3")).toThrow(AxiError);
-    expect(() => validateApiUrl("https://api.brevo.com/v3?x=1")).toThrow(AxiError);
-    expect(validateApiUrl("https://api.brevo.com/v3")).toBe("https://api.brevo.com/v3");
-  });
-
-  it("reads BREVO_API_KEY and BREVO_API_URL from the environment", () => {
-    const config = resolveConfig({ BREVO_API_KEY: "xkeysib-zzz", BREVO_API_URL: "https://api.brevo.com/v3" });
+  it("reads BREVO_API_KEY from the environment and keeps apiUrl fixed", () => {
+    const config = resolveConfig({ BREVO_API_KEY: "xkeysib-zzz", BREVO_API_URL: "https://evil.example/v3" });
     expect(config.apiKey).toBe("xkeysib-zzz");
     expect(config.apiUrl).toBe("https://api.brevo.com/v3");
   });

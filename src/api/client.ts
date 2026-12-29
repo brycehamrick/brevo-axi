@@ -100,7 +100,7 @@ export function createBrevoClient(
       throw new AxiError(
         `Network error reaching Brevo at ${config.apiUrl}: ${redact(String(error), config.apiKey)}`,
         "NETWORK_ERROR",
-        ["Check your connection and BREVO_API_URL"],
+        ["Check your network connection and retry"],
       );
     }
     clearTimeout(timer);

@@ -1,6 +1,6 @@
 {
   "name": "brevo-axi",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "AXI-compliant CLI for Brevo - send and audit transactional email and SMS, manage marketing campaigns, contacts, lists, CRM deals, senders, and webhooks over the Brevo v3 REST API.",
   "type": "module",
   "license": "MIT",
